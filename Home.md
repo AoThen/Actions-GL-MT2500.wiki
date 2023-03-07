@@ -2,6 +2,9 @@ Welcome to the Actions-GL-MT2500 wiki!
 
 单独编译包:https://github.com/AoThen/GL-IPK-Action
 
+# 使用方法
+
+在glinet界面,系统-升级-本地升级,选中`openwrt-mediatek-mt7981-glinet_gl-mt2500-squashfs-sysupgrade.bin`,升级安装即可
 
 # 旁路由设置
 
