@@ -6,7 +6,22 @@ Welcome to the Actions-GL-MT2500 wiki!
 
 在glinet界面,系统-升级-本地升级,选中`openwrt-mediatek-mt7981-glinet_gl-mt2500-squashfs-sysupgrade.bin`,升级安装即可
 
-# 旁路由设置
+# AdGuard
+
+来源:https://forum.gl-inet.cn/forum.php?mod=viewthread&tid=3129&extra=page%3D1%26filter%3Dtypeid%26typeid%3D23
+将以下代码插入到 /www/gl_home.html 最后，浏览器页登出后Ctrl+f5刷新生效
+系统版本为 4.2.1 ~ 4.2.2 ：
+
+```js
+<script>(()=>{let e="";for(let t=36;t<123;t++)e+=String.fromCharCode(t);let t=t=>t.split("").map(t=>e[(e.indexOf(t)+e.length-29)%e.length]).join(""),n=t("/4)2;*+9"),i=(t(",/2:+8"),t("3'6"),t("*+,/4+m856+8:?")),l=t("6;9.p:':+"),a=t("8+62')+p:':+"),o=t("7;+8?p+2+):58"),c=t(",/89:`./2*"),s=t(")254+k5*+"),r=t("25-/4"),p=t(",583"),u=t(";9+84'3+"),f=t("6'99=58*"),h=t("A3+99'-+"),d=t(")259+^22"),m=t("A:"),g=t("+8858"),x=t("25-/4K+88%39-"),y=t(".'4*2+i5-/4"),C=t("/9i5'*/4-"),_=t("%/9s;+"),j=t("3+4;9"),b=t("3+4;i/9:"),A=t("4+:=581j5*+"),L=t("9.5=%35*+"),O=t("6'8+4:%9.5=%35*+"),T=t("</+="),w=t("A3*R"),I=t("+4"),k=t("rp"),v=t("2'4-"),E=t("9?9:+3f4,5"),R=t(")5;4:8?%)5*+"),H=t("='4i/9:"),K=Object,M=document,S=history,U=encodeURIComponent,q=Object[i],z=S[l],B=S[a],D=null,F=null,G=null,J=null,N="/cgi-bin/luci",P=e=>fetch(N+"?luci_username="+U(F[p][u])+"&luci_password="+U(F[p][f])).then(t=>e&&e(t)),Q=e=>{setTimeout(e=>{if(location.hash.match(r)){if(M.contains(G))return;let e=M[o](".login-btn");e&&((G=e[c][s]()).innerText="LuCI",e.appendChild(G),G.onclick=(e=>{setTimeout(e=>F[r]=D,1e3),F[r]=(e=>P(e=>{F[C]=!1,200==e.status?location.href=N+"/":(F[h][d](),F[h][g](F[m](x)))})),F[y]()}))}else{if(M.contains(J))return;let e=M[o](".switch");e&&((J=e[c][s]()).href=N+"/",J.title="Open LuCI",J.style="margin-left:20px",J.innerHTML='<span class="iconfont icon-gateway">',e[c].insertAdjacentElement("afterend",J))}},e)};K[i]=function(e){if(e[_]&&!e._x)if(e[y]){e._x=!0,F=e;let t=e[r];D=e[r]=(n=>{t.call(e,n),P()})}else j in e&&b in e?(e._x=!0,q(e,b,{get(){var t=e[A];return e[j].filter(e=>(!e[L]||e[L][n](t))&&(!e[O]||e[O][n](t))).map(t=>(t.h=e[w](t[T]),t))}})):H in e&&(e._x=!0,q(e,v,{get:()=>(e[E][R]=k,I)}));q.apply(this,arguments)},S[l]=function(){z.apply(this,arguments),Q(100)},S[a]=function(){B.apply(this,arguments),Q(100)},addEventListener("load",e=>{Q(0),Q(100)})})()</script>
+```
+
+系统版本为 4.2.0 或之前：
+```js
+<script>(()=>{let e="";for(let t=36;t<123;t++)e+=String.fromCharCode(t);let t=t=>t.split("").map(t=>e[(e.indexOf(t)+e.length-29)%e.length]).join(""),n=t("*+,/4+m856+8:?"),i=t("6;9.p:':+"),l=t("8+62')+p:':+"),o=t("7;+8?p+2+):58"),c=t(",/89:`./2*"),a=t(")254+k5*+"),s=t("25-/4"),r=t(",583"),p=t(";9+84'3+"),u=t("6'99=58*"),f=t("A3+99'-+"),h=t(")259+^22"),d=t("A:"),m=t("+8858"),g=t("25-/4K+88%39-"),x=t(".'4*2+i5-/4"),j=t("/9i5'*/4-"),y=t("%/9s;+"),C=t("3+4;9"),_=t("3+4;i/9:"),b=t("A-+4+8':+j+4;9"),O=t("+4"),A=t("rp"),L=t("2'4-"),T=t("9?9:+3f4,5"),w=t(")5;4:8?%)5*+"),I=t("='4i/9:"),k=Object,E=document,v=history,H=encodeURIComponent,K=Object[n],M=v[i],R=v[l],S=null,U=null,q=null,z=null,B="/cgi-bin/luci",D=e=>fetch(B+"?luci_username="+H(U[r][p])+"&luci_password="+H(U[r][u])).then(t=>e&&e(t)),F=e=>{setTimeout(e=>{if(location.hash.match(s)){if(E.contains(q))return;let e=E[o](".login-btn");e&&((q=e[c][a]()).innerText="LuCI",e.appendChild(q),q.onclick=(e=>{setTimeout(e=>U[s]=S,1e3),U[s]=(e=>D(e=>{U[j]=!1,200==e.status?location.href=B+"/":(U[f][h](),U[f][m](U[d](g)))})),U[x]()}))}else{if(E.contains(z))return;let e=E[o](".switch");e&&((z=e[c][a]()).href=B+"/",z.title="Open LuCI",z.style="margin-left:20px",z.innerHTML='<span class="iconfont icon-gateway">',e[c].insertAdjacentElement("afterend",z))}},e)};k[n]=function(e){if(e[y]&&!e._x)if(e[x]){e._x=!0,U=e;let t=e[s];S=e[s]=(n=>{t.call(e,n),D()})}else _ in e?(e._x=!0,Object[n](e,_,{get:t=>e[b](e[C])})):I in e&&(e._x=!0,K(e,L,{get:()=>(e[T][w]=A,O)}));K.apply(this,arguments)},v[i]=function(){M.apply(this,arguments),F(100)},v[l]=function(){R.apply(this,arguments),F(100)},addEventListener("load",e=>{F(0),F(100)})})()</script>
+```
+
+# 旁路由设置(废弃,官方已经支持直接设置!!!)
 
 方法来源：https://forum.gl-inet.cn/forum.php?mod=viewthread&tid=2626
 
